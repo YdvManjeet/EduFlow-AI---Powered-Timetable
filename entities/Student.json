@@ -1,0 +1,48 @@
+{
+  "name": "Student",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string",
+      "description": "Unique student identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Student's full name"
+    },
+    "program": {
+      "type": "string",
+      "description": "Degree program (e.g. B.Tech CSE, M.Sc Physics)"
+    },
+    "semester": {
+      "type": "integer",
+      "description": "Current semester number"
+    },
+    "specialization": {
+      "type": "string",
+      "description": "Student's specialization within their program (e.g., Mathematics, English)"
+    },
+    "enrolled_credits": {
+      "type": "number",
+      "description": "Total credits enrolled for current semester"
+    },
+    "elective_choices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of selected elective course codes"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Student email address"
+    }
+  },
+  "required": [
+    "student_id",
+    "name",
+    "program",
+    "semester"
+  ]
+}

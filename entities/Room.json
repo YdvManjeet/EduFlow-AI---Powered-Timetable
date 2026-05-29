@@ -1,0 +1,82 @@
+{
+  "name": "Room",
+  "type": "object",
+  "properties": {
+    "room_number": {
+      "type": "string",
+      "description": "Room identifier"
+    },
+    "room_type": {
+      "type": "string",
+      "enum": [
+        "classroom",
+        "lab",
+        "auditorium",
+        "seminar_hall"
+      ],
+      "description": "Type of room"
+    },
+    "capacity": {
+      "type": "integer",
+      "description": "Maximum student capacity"
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Available equipment and facilities"
+    },
+    "availability_slots": {
+      "type": "object",
+      "description": "Available time slots by day",
+      "properties": {
+        "monday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tuesday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "wednesday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "thursday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "friday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "saturday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "building": {
+      "type": "string",
+      "description": "Building name or location"
+    }
+  },
+  "required": [
+    "room_number",
+    "room_type",
+    "capacity"
+  ]
+}

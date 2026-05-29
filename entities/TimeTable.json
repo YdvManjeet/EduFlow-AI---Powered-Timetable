@@ -1,0 +1,81 @@
+{
+  "name": "Timetable",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Timetable name/identifier"
+    },
+    "academic_year": {
+      "type": "string",
+      "description": "Academic year (e.g., 2024-25)"
+    },
+    "semester": {
+      "type": "string",
+      "description": "Odd/Even semester"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ],
+      "description": "Timetable status"
+    },
+    "generation_parameters": {
+      "type": "object",
+      "description": "Parameters used for generation",
+      "properties": {
+        "time_slots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "working_days": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "optimization_priority": {
+          "type": "string",
+          "enum": [
+            "faculty_availability",
+            "room_utilization",
+            "student_gaps"
+          ]
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "name",
+    "academic_year",
+    "semester",
+    "status"
+  ]
+}

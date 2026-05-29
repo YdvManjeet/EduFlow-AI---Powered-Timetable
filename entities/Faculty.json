@@ -1,0 +1,82 @@
+{
+  "name": "Faculty",
+  "type": "object",
+  "properties": {
+    "faculty_id": {
+      "type": "string",
+      "description": "Unique faculty identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Faculty member's full name"
+    },
+    "department": {
+      "type": "string",
+      "description": "Department name"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Faculty email address"
+    },
+    "subjects_can_teach": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of course codes they can teach"
+    },
+    "weekly_availability": {
+      "type": "object",
+      "description": "Weekly availability schedule",
+      "properties": {
+        "monday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tuesday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "wednesday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "thursday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "friday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "saturday": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "max_workload_hours": {
+      "type": "number",
+      "description": "Maximum weekly teaching hours"
+    }
+  },
+  "required": [
+    "faculty_id",
+    "name",
+    "department",
+    "max_workload_hours"
+  ]
+}

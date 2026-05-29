@@ -1,0 +1,75 @@
+{
+  "name": "TimeSlot",
+  "type": "object",
+  "properties": {
+    "timetable_id": {
+      "type": "string",
+      "description": "Reference to parent timetable"
+    },
+    "day": {
+      "type": "string",
+      "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
+      "description": "Day of the week"
+    },
+    "time_slot": {
+      "type": "string",
+      "description": "Time period (e.g., 09:00-10:00)"
+    },
+    "course_code": {
+      "type": "string",
+      "description": "Course being taught"
+    },
+    "course_name": {
+      "type": "string",
+      "description": "Name of the course"
+    },
+    "faculty_id": {
+      "type": "string",
+      "description": "Assigned faculty member ID"
+    },
+    "faculty_name": {
+      "type": "string",
+      "description": "Name of the assigned faculty member"
+    },
+    "room_number": {
+      "type": "string",
+      "description": "Assigned room"
+    },
+    "program": {
+      "type": "string",
+      "description": "Target program/batch"
+    },
+    "semester": {
+      "type": "integer",
+      "description": "Target semester"
+    },
+    "specialization": {
+      "type": "string",
+      "description": "Target specialization (if any)"
+    },
+    "session_type": {
+      "type": "string",
+      "enum": [
+        "theory",
+        "practical",
+        "tutorial"
+      ],
+      "description": "Type of session"
+    }
+  },
+  "required": [
+    "timetable_id",
+    "day",
+    "time_slot",
+    "course_code",
+    "program",
+    "semester"
+  ]
+}

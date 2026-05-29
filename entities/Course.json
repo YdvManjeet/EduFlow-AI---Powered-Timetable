@@ -1,0 +1,68 @@
+{
+  "name": "Course",
+  "type": "object",
+  "properties": {
+    "course_code": {
+      "type": "string",
+      "description": "Unique course identifier"
+    },
+    "course_name": {
+      "type": "string",
+      "description": "Full course name"
+    },
+    "credits": {
+      "type": "number",
+      "description": "Total credit hours"
+    },
+    "theory_hours": {
+      "type": "number",
+      "description": "Weekly theory class hours"
+    },
+    "practical_hours": {
+      "type": "number",
+      "description": "Weekly lab/practical hours"
+    },
+    "program_mapping": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Programs this course is offered for"
+    },
+    "specialization_mapping": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Specializations this course is offered for (if any)"
+    },
+    "semester": {
+      "type": "integer",
+      "description": "Semester when course is offered"
+    },
+    "course_type": {
+      "type": "string",
+      "enum": [
+        "core",
+        "elective",
+        "practical"
+      ],
+      "description": "Type of course"
+    },
+    "prerequisite_courses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Required prerequisite course codes"
+    }
+  },
+  "required": [
+    "course_code",
+    "course_name",
+    "credits",
+    "theory_hours",
+    "program_mapping",
+    "semester"
+  ]
+}
